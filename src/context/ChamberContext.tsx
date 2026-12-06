@@ -164,6 +164,7 @@ export interface ChamberContextValue {
   resetAllSimulationData: () => void;
   ecosystemSnapshot: EcosystemSnapshot | null;
   wsConnected: boolean;
+  backendConnected: boolean;
   auth: AuthSession | null;
   syncError: string | null;
   clearSyncError: () => void;
@@ -1405,6 +1406,7 @@ export function ChamberClientProvider({ client: eco, children, shared = false }:
       resetAllSimulationData,
       ecosystemSnapshot: eco.snapshot,
       wsConnected: eco.wsConnected,
+      backendConnected: eco.backendConnected,
       auth: eco.auth,
       syncError,
       clearSyncError: () => setSyncError(null),
@@ -1421,6 +1423,7 @@ export function ChamberClientProvider({ client: eco, children, shared = false }:
       riskEval,
       eco.snapshot,
       eco.wsConnected,
+      eco.backendConnected,
       eco.auth,
       eco.login,
       eco.logout,

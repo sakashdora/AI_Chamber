@@ -110,6 +110,13 @@ export class ShowcaseService {
     return session && this.update(session, after, false);
   }
 
+  async waitFor(id: string): Promise<ShowcaseUpdate | undefined> {
+    const session = this.sessions.get(id);
+    if (!session) return undefined;
+    await session.work;
+    return this.update(session, 0, true);
+  }
+
   async close(): Promise<void> {
     this.stopSignal.abort();
     await Promise.all([...this.sessions.values()].map((session) => session.work));

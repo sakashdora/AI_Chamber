@@ -9,7 +9,7 @@ import { createInitialSimulationState } from '../src/simulation/seedData';
 import type { EcosystemSnapshot } from '../src/types/chamber';
 import type { ShowcaseFrame, ShowcaseUpdate } from '../src/types/showcase';
 import { createEcosystemServer } from './app';
-import { EcosystemDatabase } from './db';
+import { EcosystemDatabase, type PgPoolLike } from './db';
 
 function tempDbPath() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uh-eco-'));
@@ -32,9 +32,9 @@ async function startTestServer(legacyTray = false) {
     oldTop.rackIndex = 4;
     state.activeBatchId = oldTop.id;
     db.setKv('simulation_state', state);
-    db.close();
+    await db.close();
   }
-  const bundle = createEcosystemServer({ dbPath, startLoop: false, showcaseTickDelayMs: 0 });
+  const bundle = await createEcosystemServer({ dbPath, startLoop: false, showcaseTickDelayMs: 0 });
   await new Promise<void>((resolve) => bundle.server.listen(0, '127.0.0.1', resolve));
   const addr = bundle.server.address();
   assert.ok(addr && typeof addr === 'object');
@@ -338,6 +338,199 @@ test('Real Raspberry Pi mode enforces offline guard, secret validation, and live
     assert.equal(liveSnap.dataSourceTag, 'LIVE_DEVICE');
     assert.equal(liveSnap.simulationState.environment.temperature, 26.4);
     assert.equal(liveSnap.simulationState.environment.humidity, 88.7);
+  } finally {
+    await bundle.close();
+  }
+});
+
+test('PostgreSQL/Neon adapter initializes schema, hydrates state, coalesces KV writes, and flushes cleanly', async () => {
+  const executedQueries: Array<{ text: string; values?: unknown[] }> = [];
+  const kvStore = new Map<string, { value_json: string; updated_at: string }>();
+  const telemetryRows: Array<Record<string, unknown>> = [];
+  const inventoryRows = new Map<string, Record<string, unknown>>();
+  let poolEnded = false;
+
+  const mockPool: PgPoolLike = {
+    async query<T extends Record<string, unknown> = Record<string, unknown>>(text: string, values?: unknown[]) {
+      executedQueries.push({ text, values });
+      if (text.includes('CREATE TABLE IF NOT EXISTS')) {
+        return { rows: [] as T[] };
+      }
+      if (text.startsWith('SELECT key, value_json FROM state_kv')) {
+        const rows = [...kvStore.entries()].map(([key, v]) => ({ key, value_json: v.value_json }));
+        return { rows: rows as unknown as T[] };
+      }
+      if (text.startsWith('INSERT INTO state_kv')) {
+        const [key, valueJson, updatedAt] = values as [string, string, string];
+        kvStore.set(key, { value_json: valueJson, updated_at: updatedAt });
+        return { rows: [] as T[] };
+      }
+      if (text.includes('FROM telemetry_samples ORDER BY id DESC')) {
+        return { rows: [...telemetryRows].reverse() as unknown as T[] };
+      }
+      if (text.startsWith('INSERT INTO telemetry_samples')) {
+        const [
+          timestamp,
+          source,
+          device_id,
+          temperature_c,
+          humidity_pct,
+          co2_ppm,
+          pressure_diff_pa,
+          hepa_dp_pa,
+          airflow_m3h,
+          substrate_moisture,
+          substrate_ph,
+          water_level_pct,
+          door_open,
+        ] = values as unknown[];
+        telemetryRows.push({
+          id: telemetryRows.length + 1,
+          timestamp,
+          source,
+          device_id,
+          temperature_c,
+          humidity_pct,
+          co2_ppm,
+          pressure_diff_pa,
+          hepa_dp_pa,
+          airflow_m3h,
+          substrate_moisture,
+          substrate_ph,
+          water_level_pct,
+          door_open,
+        });
+        return { rows: [] as T[] };
+      }
+      if (text.startsWith('SELECT COUNT(*) AS cnt FROM nutrient_inventory')) {
+        return { rows: [{ cnt: inventoryRows.size }] as unknown as T[] };
+      }
+      if (text.startsWith('SELECT * FROM nutrient_inventory')) {
+        return { rows: [...inventoryRows.values()] as unknown as T[] };
+      }
+      if (text.startsWith('INSERT INTO nutrient_inventory')) {
+        const [id, name, category, quantity, unit, min_threshold, lot_number, last_updated, notes] = values as unknown[];
+        inventoryRows.set(String(id), {
+          id,
+          name,
+          category,
+          quantity,
+          unit,
+          min_threshold,
+          lot_number,
+          last_updated,
+          notes,
+        });
+        return { rows: [] as T[] };
+      }
+      return { rows: [] as T[] };
+    },
+    async end() {
+      poolEnded = true;
+    },
+  };
+
+  const db1 = new EcosystemDatabase({
+    databaseUrl: 'postgresql://user:pass@ep-demo.us-east-2.aws.neon.tech/neondb?sslmode=require',
+    pgPool: mockPool,
+  });
+  assert.equal(db1.backend, 'postgres');
+  await db1.init();
+  assert.equal(db1.getStatus().connected, true);
+
+  db1.setKv('simulation_state', { step: 1 });
+  db1.setKv('simulation_state', { step: 2 });
+  db1.insertTelemetrySample({
+    timestamp: '2026-12-06T16:00:00.000Z',
+    source: 'SIMULATED',
+    deviceId: 'SIM-PI-01',
+    temperatureC: 24.5,
+    humidityPct: 87.2,
+    co2Ppm: 810,
+    pressureDiffPa: 12.1,
+    hepaDpPa: 140,
+    airflowM3h: 150,
+    substrateMoisture: 65,
+    substratePh: 6.1,
+    waterLevelPct: 80,
+    doorOpen: false,
+  });
+  db1.seedInventoryIfEmpty([
+    {
+      id: 'nut-test',
+      name: 'Malt Extract',
+      category: 'Carbon/Lignin',
+      quantity: 10,
+      unit: 'kg',
+      minThreshold: 2,
+      lotNumber: 'LOT-1',
+      lastUpdated: '2026-12-06T16:00:00.000Z',
+      notes: 'Test nutrient',
+    },
+  ]);
+  await db1.close();
+  assert.equal(poolEnded, true);
+  assert.equal(kvStore.get('simulation_state')?.value_json, JSON.stringify({ step: 2 }));
+
+  const db2 = new EcosystemDatabase({
+    databaseUrl: 'postgresql://user:pass@ep-demo.us-east-2.aws.neon.tech/neondb?sslmode=require',
+    pgPool: mockPool,
+  });
+  await db2.init();
+  assert.deepEqual(db2.getKv<{ step: number }>('simulation_state'), { step: 2 });
+  assert.equal(db2.listTelemetrySamples(10).length, 1);
+  assert.equal(db2.listTelemetrySamples(10)[0].humidityPct, 87.2);
+  assert.equal(db2.listNutrientInventory().length, 1);
+  assert.equal(db2.listNutrientInventory()[0].name, 'Malt Extract');
+  assert.ok(executedQueries.some((q) => q.text.includes('CREATE TABLE IF NOT EXISTS state_kv')));
+  await db2.close();
+});
+
+test('Serverless mode (Vercel) serves health, state, and immediate showcase completion cleanly', async () => {
+  process.env.DEMO_ADMIN_USER = 'admin';
+  process.env.DEMO_ADMIN_PASS = 'admin123';
+  process.env.DEMO_OPERATOR_USER = 'operator';
+  process.env.DEMO_OPERATOR_PASS = 'operator123';
+  process.env.AI_DEFAULT_PROVIDER = 'local_deterministic';
+
+  const bundle = await createEcosystemServer({
+    dbPath: tempDbPath(),
+    startLoop: false,
+    serverless: true,
+    showcaseTickDelayMs: 0,
+  });
+  await new Promise<void>((resolve) => bundle.server.listen(0, '127.0.0.1', resolve));
+  const addr = bundle.server.address();
+  assert.ok(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const health = (await (await fetch(`${baseUrl}/api/health`)).json()) as {
+      ok: boolean;
+      serverless: boolean;
+      databaseBackend: string;
+      databaseConnected: boolean;
+    };
+    assert.equal(health.ok, true);
+    assert.equal(health.serverless, true);
+    assert.equal(health.databaseBackend, 'sqlite');
+    assert.equal(health.databaseConnected, true);
+
+    const stateRes = await fetch(`${baseUrl}/api/ecosystem/state`);
+    assert.equal(stateRes.status, 200);
+
+    const showcaseRes = await fetch(`${baseUrl}/api/showcase`, { method: 'POST' });
+    assert.equal(showcaseRes.status, 201);
+    const run = (await showcaseRes.json()) as ShowcaseUpdate;
+    assert.equal(run.status, 'complete');
+    assert.ok(run.frames.length > 0);
+    assert.ok(run.scores?.ai.recoverySeconds);
+
+    const replayRes = await fetch(`${baseUrl}/api/showcase/${run.id}`);
+    assert.equal(replayRes.status, 200);
+    const replay = (await replayRes.json()) as ShowcaseUpdate;
+    assert.equal(replay.id, run.id);
+    assert.equal(replay.frames.length, run.frames.length);
   } finally {
     await bundle.close();
   }

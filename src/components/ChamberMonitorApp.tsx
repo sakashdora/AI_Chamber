@@ -14,6 +14,7 @@ import {
   Sprout,
   Wind,
 } from 'lucide-react';
+import { TRIAL_ACCOUNTS } from '../auth/trialAccounts';
 import { useChamber } from '../context/ChamberContext';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
 import { ChamberViewport3D } from './ChamberViewport3D';
@@ -27,6 +28,7 @@ export function ChamberMonitorApp() {
     overallHygieneStatus,
     ecosystemSnapshot,
     wsConnected,
+    backendConnected,
     auth,
     syncError,
     clearSyncError,
@@ -38,9 +40,10 @@ export function ChamberMonitorApp() {
     typeof window === 'undefined' ? true : window.innerWidth >= 768
   );
   const [loginOpen, setLoginOpen] = useState(false);
-  const [username, setUsername] = useState('operator');
-  const [password, setPassword] = useState('operator123');
+  const [username, setUsername] = useState('admin');
+  const [password, setPassword] = useState('admin123');
   const [loginErr, setLoginErr] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
 
   const env = state.environment;
   const ctrl = state.controls;
@@ -48,16 +51,24 @@ export function ChamberMonitorApp() {
   const dataTag = ecosystemSnapshot?.dataSourceTag ?? 'SIMULATED';
   const openAlerts = state.alerts.filter((a) => !a.resolved);
 
-  async function handleLogin(e: FormEvent) {
-    e.preventDefault();
+  async function performLogin(user: string, pass: string) {
     setLoginErr('');
+    setSigningIn(true);
     try {
-      await login(username, password);
+      await login(user, pass);
       setLoginOpen(false);
       clearSyncError();
     } catch (err) {
       setLoginErr(err instanceof Error ? err.message : 'Sign-in failed.');
+      setLoginOpen(true);
+    } finally {
+      setSigningIn(false);
     }
+  }
+
+  async function handleLogin(e: FormEvent) {
+    e.preventDefault();
+    await performLogin(username, password);
   }
 
   return (
@@ -86,8 +97,8 @@ export function ChamberMonitorApp() {
                 : 'HARDWARE OFFLINE'}
           </span>
 
-          <span className={wsConnected ? 'text-[#7be0ad]' : 'text-[#f87171]'}>
-            {wsConnected ? '● WS SYNC' : '○ LOCAL'}
+          <span className={wsConnected || backendConnected ? 'text-[#7be0ad]' : 'text-[#f87171]'}>
+            {wsConnected ? '● WS SYNC' : backendConnected ? '● HTTP SYNC' : '○ LOCAL'}
           </span>
 
           {ecosystemSnapshot?.emergencyStop && (
@@ -118,7 +129,7 @@ export function ChamberMonitorApp() {
               className="inline-flex items-center gap-1 border border-[#2e9e6b]/60 bg-[#13291f] px-2 py-0.5 text-[#7be0ad] hover:bg-[#1a3a2b]"
             >
               <Lock className="h-3 w-3" />
-              <span>Operator Sign-In</span>
+              <span>Admin / Operator Sign In</span>
             </button>
           )}
 
@@ -274,6 +285,50 @@ export function ChamberMonitorApp() {
                 </span>
               </div>
             )}
+
+            {!auth && (
+              <div className="border border-[#243442] bg-[#0a1118] p-2 space-y-1.5">
+                <div className="flex items-center justify-between text-[10px] font-mono-tabular">
+                  <span className="font-bold text-[#7be0ad] inline-flex items-center gap-1">
+                    <Lock className="h-3 w-3" /> TRIAL SHOWCASE SIGN IN
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLoginOpen(true)}
+                    className="text-[#94a3b8] hover:text-white underline"
+                  >
+                    Form
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {TRIAL_ACCOUNTS.map((acct) => (
+                    <div
+                      key={acct.username}
+                      className="flex items-center justify-between gap-2 border border-[#1f2e3c] bg-[#0f1720] px-2 py-1 text-[10px]"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[#e2e8f0]">{acct.roleLabel}</div>
+                        <div className="font-mono-tabular text-[#94a3b8] truncate">
+                          {acct.username} / {acct.password}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={signingIn}
+                        onClick={() => {
+                          setUsername(acct.username);
+                          setPassword(acct.password);
+                          void performLogin(acct.username, acct.password);
+                        }}
+                        className="shrink-0 bg-[#2e9e6b] px-2 py-1 text-[10px] font-semibold text-[#06120c] hover:bg-[#38b77c] disabled:opacity-50"
+                      >
+                        Sign In
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -284,16 +339,61 @@ export function ChamberMonitorApp() {
           className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Operator sign in"
+          aria-label="Admin and Operator sign in"
         >
           <form
             onSubmit={handleLogin}
-            className="w-full max-w-sm border border-[#283746] bg-[#0f1720] p-5 space-y-3 shadow-2xl"
+            className="w-full max-w-md border border-[#283746] bg-[#0f1720] p-5 space-y-3 shadow-2xl"
           >
-            <h2 className="text-sm font-bold text-white">Sign In to Control Chamber</h2>
+            <h2 className="text-sm font-bold text-white">Admin / Operator Sign In</h2>
             <p className="text-xs text-[#94a3b8]">
-              Controls sync in real time with the AI Dashboard and require Operator or Administrator role.
+              Trial showcase accounts sync controls in real time with the AI Dashboard.
             </p>
+            <div className="border border-[#243442] bg-[#0a1016] p-2.5 space-y-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#7be0ad]">
+                Trial Showcase Credentials
+              </div>
+              {TRIAL_ACCOUNTS.map((acct) => (
+                <div
+                  key={acct.username}
+                  className="flex items-center justify-between gap-2 border border-[#1d2b38] bg-[#0f1720] p-2 text-xs"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="font-semibold text-white">
+                      {acct.roleLabel}{' '}
+                      <span className="font-mono-tabular text-[11px] font-normal text-[#7be0ad]">
+                        ({acct.username} / {acct.password})
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-[#94a3b8]">{acct.summary}</div>
+                  </div>
+                  <div className="flex shrink-0 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUsername(acct.username);
+                        setPassword(acct.password);
+                      }}
+                      className="border border-[#2b3b4a] bg-[#16212c] px-2 py-1 text-[11px] text-[#cbd5e1] hover:bg-[#1e2d3b]"
+                    >
+                      Fill
+                    </button>
+                    <button
+                      type="button"
+                      disabled={signingIn}
+                      onClick={() => {
+                        setUsername(acct.username);
+                        setPassword(acct.password);
+                        void performLogin(acct.username, acct.password);
+                      }}
+                      className="bg-[#2e9e6b] px-2 py-1 text-[11px] font-semibold text-[#06120c] hover:bg-[#38b77c] disabled:opacity-50"
+                    >
+                      Sign In
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
             {loginErr && <p className="text-xs text-[#f87171]">{loginErr}</p>}
             <label className="block text-xs space-y-1">
               <span className="text-[#94a3b8]">Username</span>
@@ -317,29 +417,10 @@ export function ChamberMonitorApp() {
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="submit"
-                className="bg-[#2e9e6b] px-3 py-1.5 text-xs font-semibold text-[#06120c]"
+                disabled={signingIn}
+                className="bg-[#2e9e6b] px-3 py-1.5 text-xs font-semibold text-[#06120c] hover:bg-[#38b77c] disabled:opacity-50"
               >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setUsername('operator');
-                  setPassword('operator123');
-                }}
-                className="border border-[#2b3b4a] bg-[#16212c] px-2.5 py-1.5 text-xs text-[#cbd5e1]"
-              >
-                Operator Preset
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setUsername('admin');
-                  setPassword('admin123');
-                }}
-                className="border border-[#2b3b4a] bg-[#16212c] px-2.5 py-1.5 text-xs text-[#cbd5e1]"
-              >
-                Admin Preset
+                {signingIn ? 'Signing In…' : 'Sign In'}
               </button>
               <button
                 type="button"

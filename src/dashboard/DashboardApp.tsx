@@ -37,6 +37,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useEcosystemClient, type ExtendedScenarioId } from '../api/ecosystemClient';
+import { TRIAL_ACCOUNTS } from '../auth/trialAccounts';
 import { getStageTarget } from '../simulation/species';
 import { downloadCsvFile } from '../utils/exportCsv';
 import {
@@ -188,7 +189,7 @@ const CONDITION_PROFILES: Array<{ id: ExtendedScenarioId; label: string }> = [
 
 export function DashboardApp() {
   const client = useEcosystemClient();
-  const { snapshot, wsConnected, backendError, auth } = client;
+  const { snapshot, wsConnected, backendConnected, backendError, auth } = client;
   const observations = useChamberObservations(snapshot, wsConnected);
 
   const [page, setPage] = useState<DashboardPageId>(() => new URLSearchParams(window.location.search).get('view') === 'showcase' ? 'showcase' : 'overview');
@@ -199,6 +200,8 @@ export function DashboardApp() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('admin123');
+  const [loginErr, setLoginErr] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
 
   function runAction(fn: () => Promise<unknown>) {
     fn()
@@ -213,18 +216,26 @@ export function DashboardApp() {
       });
   }
 
+  async function performLogin(user: string, pass: string) {
+    setLoginErr('');
+    setSigningIn(true);
+    try {
+      await client.login(user, pass);
+      setLoginOpen(false);
+      setToast({ kind: 'ok', text: `Signed in as ${user}.` });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Login failed.';
+      setLoginErr(msg);
+      setToast({ kind: 'err', text: msg });
+      setLoginOpen(true);
+    } finally {
+      setSigningIn(false);
+    }
+  }
+
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
-    try {
-      await client.login(username, password);
-      setLoginOpen(false);
-      setToast({ kind: 'ok', text: `Signed in as ${username}.` });
-    } catch (err) {
-      setToast({
-        kind: 'err',
-        text: err instanceof Error ? err.message : 'Login failed.',
-      });
-    }
+    await performLogin(username, password);
   }
 
   const activeNav = NAV_ITEMS.find((n) => n.id === page) ?? NAV_ITEMS[0];
@@ -347,8 +358,8 @@ export function DashboardApp() {
                   ? 'LIVE HARDWARE (RASPBERRY PI)'
                   : 'HARDWARE OFFLINE (LAST KNOWN)'}
             </span>
-            <span className={`dash-badge ${wsConnected ? 'green' : 'red'}`}>
-              {wsConnected ? 'WS SYNC LIVE' : 'WS RECONNECTING'}
+            <span className={`dash-badge ${wsConnected || backendConnected ? 'green' : 'red'}`}>
+              {wsConnected ? 'WS SYNC LIVE' : backendConnected ? 'HTTP SYNC LIVE' : 'RECONNECTING'}
             </span>
             <span className="dash-badge green mono">
               {snapshot.activeAiProvider === 'groq' ? 'AI ENGINE: CONFIGURED' : 'AI: SAFEGUARD'}
@@ -387,7 +398,7 @@ export function DashboardApp() {
                 className="dash-btn small primary"
                 onClick={() => setLoginOpen(true)}
               >
-                <Lock size={13} /> Sign In (Operator / Admin)
+                <Lock size={13} /> Sign In (Admin / Operator)
               </button>
             )}
 
@@ -405,6 +416,40 @@ export function DashboardApp() {
             </button>
           </div>
         </header>
+
+        {!auth && (
+          <div className="dash-trial-strip">
+            <div className="dash-trial-label">
+              <Lock size={14} />
+              <span>
+                <strong>Trial Showcase Access:</strong> Choose a role to unlock live chamber controls
+                and RBAC actions
+              </span>
+            </div>
+            <div className="dash-trial-actions">
+              {TRIAL_ACCOUNTS.map((acct) => (
+                <button
+                  key={acct.username}
+                  type="button"
+                  className="dash-btn small"
+                  disabled={signingIn}
+                  onClick={() => {
+                    setUsername(acct.username);
+                    setPassword(acct.password);
+                    void performLogin(acct.username, acct.password);
+                  }}
+                >
+                  <span>
+                    Sign in as <strong>{acct.roleLabel}</strong>
+                  </span>
+                  <code className="mono">
+                    {acct.username} / {acct.password}
+                  </code>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {snapshot.emergencyStop && (
           <div className="dash-alert-strip danger">
@@ -807,11 +852,52 @@ export function DashboardApp() {
       {loginOpen && (
         <div className="dash-modal-backdrop" role="dialog" aria-modal="true" aria-label="Sign in">
           <form className="dash-modal" onSubmit={handleLogin}>
-            <h2>Operator / Administrator Sign In</h2>
+            <h2>Admin / Operator Sign In</h2>
             <p>
               Commands, E-Stop resets, mode switching, and nutrient dosing are protected by backend
-              RBAC.
+              RBAC. Select a trial showcase account below or enter credentials manually.
             </p>
+            <div className="dash-trial-box">
+              <div className="dash-trial-box-title">Trial Showcase Credentials</div>
+              {TRIAL_ACCOUNTS.map((acct) => (
+                <div key={acct.username} className="dash-trial-row">
+                  <div className="dash-trial-row-info">
+                    <strong>
+                      {acct.roleLabel}{' '}
+                      <code className="mono">
+                        ({acct.username} / {acct.password})
+                      </code>
+                    </strong>
+                    <small>{acct.summary}</small>
+                  </div>
+                  <div className="dash-trial-row-btns">
+                    <button
+                      type="button"
+                      className="dash-btn small"
+                      onClick={() => {
+                        setUsername(acct.username);
+                        setPassword(acct.password);
+                      }}
+                    >
+                      Fill
+                    </button>
+                    <button
+                      type="button"
+                      className="dash-btn small primary"
+                      disabled={signingIn}
+                      onClick={() => {
+                        setUsername(acct.username);
+                        setPassword(acct.password);
+                        void performLogin(acct.username, acct.password);
+                      }}
+                    >
+                      Sign In
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {loginErr && <p className="dash-err">{loginErr}</p>}
             <label className="dash-field">
               <span>Username</span>
               <input value={username} onChange={(e) => setUsername(e.target.value)} required />
@@ -826,28 +912,8 @@ export function DashboardApp() {
               />
             </label>
             <div className="dash-btn-row">
-              <button type="submit" className="dash-btn primary">
-                Sign In
-              </button>
-              <button
-                type="button"
-                className="dash-btn"
-                onClick={() => {
-                  setUsername('operator');
-                  setPassword('operator123');
-                }}
-              >
-                Operator Preset
-              </button>
-              <button
-                type="button"
-                className="dash-btn"
-                onClick={() => {
-                  setUsername('admin');
-                  setPassword('admin123');
-                }}
-              >
-                Admin Preset
+              <button type="submit" className="dash-btn primary" disabled={signingIn}>
+                {signingIn ? 'Signing In…' : 'Sign In'}
               </button>
               <button type="button" className="dash-btn" onClick={() => setLoginOpen(false)}>
                 Cancel

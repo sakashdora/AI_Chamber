@@ -162,12 +162,12 @@ function defaultSchedules(): FeedingScheduleItem[] {
 }
 
 export class EcosystemManager {
-  private state: SimulationState;
+  private state!: SimulationState;
   private emergencyStop = false;
   private emergencyStopReason: string | null = null;
   private emergencyStopAt: string | null = null;
   private autoAiOrchestration = true;
-  private activeAiProvider: AiProviderId;
+  private activeAiProvider!: AiProviderId;
   private lastAiCycleMs = 0;
   private aiRunning = false;
   private tickTimer: NodeJS.Timeout | null = null;
@@ -184,8 +184,25 @@ export class EcosystemManager {
   readonly piAdapter = new RaspberryPiHardwareAdapter();
   readonly ai = new AiOrchestrator();
 
-  constructor(private readonly db: EcosystemDatabase, private readonly options: { isolatedSimulation?: boolean } = {}) {
-    const persisted = db.getKv<SimulationState>('simulation_state');
+  constructor(
+    private readonly db: EcosystemDatabase,
+    private readonly options: { isolatedSimulation?: boolean; serverless?: boolean } = {}
+  ) {
+    this.hydrateFromDb();
+
+    this.piAdapter.configureCallbacks(
+      (packet) => this.applyRealDevicePacket(packet),
+      (ack) => this.handleHardwareAck(ack)
+    );
+    if (!options.isolatedSimulation && !options.serverless) this.piAdapter.startMqttIfConfigured();
+  }
+
+  reloadFromDb(): void {
+    this.hydrateFromDb();
+  }
+
+  private hydrateFromDb(): void {
+    const persisted = this.db.getKv<SimulationState>('simulation_state');
     const initial = createInitialSimulationState();
     if (persisted) {
       this.state = {
@@ -202,7 +219,7 @@ export class EcosystemManager {
     }
     this.state = normalizeTrayAssignments(this.state);
 
-    const flags = db.getKv<{
+    const flags = this.db.getKv<{
       emergencyStop: boolean;
       emergencyStopReason: string | null;
       emergencyStopAt: string | null;
@@ -220,12 +237,6 @@ export class EcosystemManager {
     this.db.seedInventoryIfEmpty(defaultInventory());
     this.db.seedSchedulesIfEmpty(defaultSchedules());
     this.refreshCaches();
-
-    this.piAdapter.configureCallbacks(
-      (packet) => this.applyRealDevicePacket(packet),
-      (ack) => this.handleHardwareAck(ack)
-    );
-    if (!options.isolatedSimulation) this.piAdapter.startMqttIfConfigured();
   }
 
   start(): void {

@@ -52,6 +52,9 @@ export function useEcosystemClient() {
   const [auth, setAuth] = useState<AuthSession | null>(() => loadStoredAuth());
   const authRef = useRef<AuthSession | null>(auth);
   authRef.current = auth;
+  const wsConnectedRef = useRef(false);
+  wsConnectedRef.current = wsConnected;
+  const backendConnected = Boolean(snapshot && !backendError);
 
   const fetchSnapshot = useCallback(async () => {
     try {
@@ -72,7 +75,9 @@ export function useEcosystemClient() {
     let ws: WebSocket | null = null;
     let retryTimer: number | null = null;
     let snapRetryTimer: number | null = null;
+    let pollTimer: number | null = null;
     let attempt = 0;
+    let hasOpenedWs = false;
 
     async function loadInitialSnapshot() {
       if (stopped) return;
@@ -96,6 +101,22 @@ export function useEcosystemClient() {
 
     void loadInitialSnapshot();
 
+    function startPollingFallback() {
+      if (pollTimer !== null || stopped) return;
+      pollTimer = window.setInterval(() => {
+        if (!stopped && !wsConnectedRef.current) {
+          void fetchSnapshot();
+        }
+      }, 2500);
+    }
+
+    function stopPollingFallback() {
+      if (pollTimer !== null) {
+        window.clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
     function connectWs() {
       if (stopped) return;
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -104,9 +125,11 @@ export function useEcosystemClient() {
 
       ws.onopen = () => {
         if (stopped) return;
+        hasOpenedWs = true;
         attempt = 0;
         setWsConnected(true);
         setBackendError(null);
+        stopPollingFallback();
       };
 
       ws.onmessage = (event) => {
@@ -128,6 +151,11 @@ export function useEcosystemClient() {
       ws.onclose = () => {
         if (stopped) return;
         setWsConnected(false);
+        startPollingFallback();
+        if (!hasOpenedWs && attempt >= 2) {
+          // Serverless deployments (e.g. Vercel) do not expose /ws; rely on HTTP polling.
+          return;
+        }
         const delay = Math.min(8000, 1000 * Math.pow(1.5, attempt++));
         retryTimer = window.setTimeout(connectWs, delay);
       };
@@ -143,6 +171,7 @@ export function useEcosystemClient() {
       stopped = true;
       if (retryTimer !== null) window.clearTimeout(retryTimer);
       if (snapRetryTimer !== null) window.clearTimeout(snapRetryTimer);
+      stopPollingFallback();
       ws?.close();
     };
   }, [fetchSnapshot]);
@@ -162,9 +191,12 @@ export function useEcosystemClient() {
       if (!res.ok) {
         throw new Error(json.error || json.message || `Request failed (${res.status})`);
       }
+      if (method === 'POST' && !wsConnectedRef.current && url !== '/api/auth/login' && url !== '/api/ai/chat') {
+        void fetchSnapshot();
+      }
       return json;
     },
-    []
+    [fetchSnapshot]
   );
 
   const login = useCallback(async (username: string, password: string): Promise<AuthSession> => {
@@ -343,6 +375,7 @@ export function useEcosystemClient() {
   return {
     snapshot,
     wsConnected,
+    backendConnected,
     backendError,
     auth,
     refresh: fetchSnapshot,

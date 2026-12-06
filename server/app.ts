@@ -35,20 +35,37 @@ export interface ServerBundle {
   close: () => Promise<void>;
 }
 
-export function createEcosystemServer(options?: {
+export async function createEcosystemServer(options?: {
   dbPath?: string;
+  databaseUrl?: string;
   distDir?: string;
   startLoop?: boolean;
+  serverless?: boolean;
   showcaseTickDelayMs?: number;
-}): ServerBundle {
-  const dbPath =
-    options?.dbPath ?? path.resolve(process.cwd(), 'data', 'chamber_ecosystem.db');
+}): Promise<ServerBundle> {
+  const isServerless = Boolean(options?.serverless || process.env.VERCEL === '1');
+  const configuredDatabaseUrl = options?.databaseUrl?.trim() || process.env.DATABASE_URL?.trim();
+  const dbTarget = options?.databaseUrl?.trim()
+    ? { databaseUrl: options.databaseUrl.trim() }
+    : options?.dbPath
+      ? { dbFilePath: options.dbPath }
+      : configuredDatabaseUrl
+        ? { databaseUrl: configuredDatabaseUrl }
+        : { dbFilePath: path.resolve(process.cwd(), 'data', 'chamber_ecosystem.db') };
   const distDir = options?.distDir ?? path.resolve(process.cwd(), 'dist');
 
-  const db = new EcosystemDatabase(dbPath);
-  const manager = new EcosystemManager(db);
-  const showcase = new ShowcaseService(options?.showcaseTickDelayMs);
-  if (options?.startLoop !== false) {
+  const db = new EcosystemDatabase(dbTarget);
+  try {
+    await db.init();
+  } catch (err) {
+    await db.close();
+    throw err;
+  }
+  const manager = new EcosystemManager(db, { serverless: isServerless });
+  const showcase = new ShowcaseService(
+    options?.showcaseTickDelayMs ?? (isServerless ? 0 : undefined)
+  );
+  if (!isServerless && options?.startLoop !== false) {
     manager.start();
   }
 
@@ -62,11 +79,48 @@ export function createEcosystemServer(options?: {
   app.use('/api', createRateLimiter(300, 60_000));
   app.use('/api', extractAuth);
 
+  let lastServerlessTickMs = Date.now();
+  if (isServerless) {
+    app.use('/api', async (req, res, next) => {
+      if (req.path.startsWith('/auth/')) {
+        next();
+        return;
+      }
+      try {
+        await db.syncFromRemote();
+        manager.reloadFromDb();
+        if (req.method === 'GET' && req.path === '/ecosystem/state') {
+          const nowMs = Date.now();
+          const elapsedTicks = Math.min(3, Math.floor((nowMs - lastServerlessTickMs) / 1000));
+          if (elapsedTicks >= 1) {
+            lastServerlessTickMs = nowMs;
+            for (let i = 0; i < elapsedTicks; i++) {
+              manager.stepSimulation();
+            }
+          }
+        }
+        const origJson = res.json.bind(res);
+        res.json = ((body: unknown) => {
+          void db.flush().finally(() => {
+            if (!res.headersSent) {
+              origJson(body);
+            }
+          });
+          return res;
+        }) as typeof res.json;
+        next();
+      } catch (err) {
+        next(err);
+      }
+    });
+  }
+
   const aiLimiter = createRateLimiter(30, 60_000);
 
   // Health & Auth
   app.get('/api/health', (_req, res) => {
     const snap = manager.getSnapshot();
+    const dbStatus = db.getStatus();
     res.json({
       ok: true,
       serverTimestamp: snap.serverTimestamp,
@@ -75,6 +129,9 @@ export function createEcosystemServer(options?: {
       hardwareConnection: snap.hardwareStatus.connectionStatus,
       activeAiProvider: snap.activeAiProvider,
       emergencyStop: snap.emergencyStop,
+      databaseBackend: dbStatus.backend,
+      databaseConnected: dbStatus.connected,
+      serverless: isServerless,
     });
   });
 
@@ -108,10 +165,16 @@ export function createEcosystemServer(options?: {
     res.json({ samples: db.listTelemetrySamples(limit) });
   });
 
-  app.post('/api/showcase', createRateLimiter(6, 60_000), (_req, res) => {
+  app.post('/api/showcase', createRateLimiter(6, 60_000), async (_req, res) => {
     const run = showcase.start();
     if (!run) {
       res.status(429).json({ error: 'All showcase slots are in use. Try again when a run finishes.' });
+      return;
+    }
+    if (isServerless) {
+      const completed = (await showcase.waitFor(run.id)) ?? run;
+      db.setKv(`showcase_run:${run.id}`, completed);
+      res.status(201).json(completed);
       return;
     }
     res.status(201).json(run);
@@ -119,7 +182,9 @@ export function createEcosystemServer(options?: {
 
   app.get('/api/showcase/:id', (req, res) => {
     const cursor = Number(req.query.after ?? 0);
-    const run = showcase.read(req.params.id, Number.isSafeInteger(cursor) && cursor >= 0 ? cursor : 0);
+    const run =
+      showcase.read(req.params.id, Number.isSafeInteger(cursor) && cursor >= 0 ? cursor : 0) ??
+      (isServerless ? db.getKv<ReturnType<ShowcaseService['read']>>(`showcase_run:${req.params.id}`) ?? undefined : undefined);
     if (!run) {
       res.status(404).json({ error: 'This showcase run has expired. Start a new run to continue.' });
       return;
@@ -468,7 +533,7 @@ export function createEcosystemServer(options?: {
   });
 
   // Production Static Bundle Hosting (Dual Application URLs & Subdomain Support)
-  if (fs.existsSync(distDir)) {
+  if (!isServerless && fs.existsSync(distDir)) {
     app.use(express.static(distDir, { index: false }));
     app.get(/^\/(?!api|ws).*/, (req, res) => {
       const host = String(req.headers.host || '').toLowerCase();
@@ -491,80 +556,84 @@ export function createEcosystemServer(options?: {
   const server = http.createServer(app);
   const wss = new WebSocketServer({ noServer: true });
   const piWss = new WebSocketServer({ noServer: true });
+  let wsHeartbeat: NodeJS.Timeout | null = null;
+  let unsubscribe: () => void = () => {};
 
-  server.on('upgrade', (request, socket, head) => {
-    const pathname = new URL(request.url || '/', 'http://localhost').pathname;
-    if (pathname === '/ws') {
-      wss.handleUpgrade(request, socket, head, (ws) => {
-        wss.emit('connection', ws, request);
-      });
-    } else if (pathname === '/ws/pi') {
-      piWss.handleUpgrade(request, socket, head, (ws) => {
-        piWss.emit('connection', ws, request);
-      });
-    } else {
-      socket.destroy();
-    }
-  });
-
-  const aliveClients = new WeakMap<WebSocket, boolean>();
-  wss.on('connection', (ws) => {
-    aliveClients.set(ws, true);
-    ws.on('pong', () => aliveClients.set(ws, true));
-    if (ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({ type: 'snapshot', payload: manager.getSnapshot() }));
-    }
-  });
-
-  const wsHeartbeat = setInterval(() => {
-    for (const client of wss.clients) {
-      if (aliveClients.get(client) === false) {
-        client.terminate();
-        continue;
-      }
-      aliveClients.set(client, false);
-      if (client.readyState === WebSocket.OPEN) {
-        client.ping();
-      }
-    }
-  }, 30_000);
-
-  piWss.on('connection', (ws, req) => {
-    const configuredSecret = process.env.PI_SHARED_SECRET?.trim();
-    const provided = req.headers['x-pi-secret'];
-    if (configuredSecret && provided !== configuredSecret) {
-      ws.close(4001, 'Unauthorized Raspberry Pi secret');
-      return;
-    }
-    ws.on('message', (raw) => {
-      try {
-        const msg = JSON.parse(raw.toString('utf8')) as { type: string; payload: unknown };
-        if (msg.type === 'telemetry') {
-          const packet = manager.piAdapter.ingestTelemetry(msg.payload);
-          manager.applyRealDevicePacket(packet);
-        } else if (msg.type === 'ack') {
-          const ack = msg.payload as HardwareCommandAck;
-          manager.piAdapter.handleAck(ack);
-          manager.handleHardwareAck(ack);
-        }
-      } catch (err) {
-        manager.piAdapter.markOffline(err instanceof Error ? err.message : 'Invalid Pi WS frame');
+  if (!isServerless) {
+    server.on('upgrade', (request, socket, head) => {
+      const pathname = new URL(request.url || '/', 'http://localhost').pathname;
+      if (pathname === '/ws') {
+        wss.handleUpgrade(request, socket, head, (ws) => {
+          wss.emit('connection', ws, request);
+        });
+      } else if (pathname === '/ws/pi') {
+        piWss.handleUpgrade(request, socket, head, (ws) => {
+          piWss.emit('connection', ws, request);
+        });
+      } else {
+        socket.destroy();
       }
     });
-  });
 
-  const unsubscribe = manager.subscribe((snapshot) => {
-    if (wss.clients.size === 0) return;
-    const frame = JSON.stringify({ type: 'snapshot', payload: snapshot });
-    for (const client of wss.clients) {
-      if (client.readyState !== WebSocket.OPEN) continue;
-      if (client.bufferedAmount > 1_048_576) {
-        client.terminate();
-        continue;
+    const aliveClients = new WeakMap<WebSocket, boolean>();
+    wss.on('connection', (ws) => {
+      aliveClients.set(ws, true);
+      ws.on('pong', () => aliveClients.set(ws, true));
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'snapshot', payload: manager.getSnapshot() }));
       }
-      client.send(frame);
-    }
-  });
+    });
+
+    wsHeartbeat = setInterval(() => {
+      for (const client of wss.clients) {
+        if (aliveClients.get(client) === false) {
+          client.terminate();
+          continue;
+        }
+        aliveClients.set(client, false);
+        if (client.readyState === WebSocket.OPEN) {
+          client.ping();
+        }
+      }
+    }, 30_000);
+
+    piWss.on('connection', (ws, req) => {
+      const configuredSecret = process.env.PI_SHARED_SECRET?.trim();
+      const provided = req.headers['x-pi-secret'];
+      if (configuredSecret && provided !== configuredSecret) {
+        ws.close(4001, 'Unauthorized Raspberry Pi secret');
+        return;
+      }
+      ws.on('message', (raw) => {
+        try {
+          const msg = JSON.parse(raw.toString('utf8')) as { type: string; payload: unknown };
+          if (msg.type === 'telemetry') {
+            const packet = manager.piAdapter.ingestTelemetry(msg.payload);
+            manager.applyRealDevicePacket(packet);
+          } else if (msg.type === 'ack') {
+            const ack = msg.payload as HardwareCommandAck;
+            manager.piAdapter.handleAck(ack);
+            manager.handleHardwareAck(ack);
+          }
+        } catch (err) {
+          manager.piAdapter.markOffline(err instanceof Error ? err.message : 'Invalid Pi WS frame');
+        }
+      });
+    });
+
+    unsubscribe = manager.subscribe((snapshot) => {
+      if (wss.clients.size === 0) return;
+      const frame = JSON.stringify({ type: 'snapshot', payload: snapshot });
+      for (const client of wss.clients) {
+        if (client.readyState !== WebSocket.OPEN) continue;
+        if (client.bufferedAmount > 1_048_576) {
+          client.terminate();
+          continue;
+        }
+        client.send(frame);
+      }
+    });
+  }
 
   return {
     app,
@@ -573,7 +642,7 @@ export function createEcosystemServer(options?: {
     db,
     manager,
     close: async () => {
-      clearInterval(wsHeartbeat);
+      if (wsHeartbeat) clearInterval(wsHeartbeat);
       unsubscribe();
       manager.stop();
       for (const client of wss.clients) {
@@ -586,8 +655,10 @@ export function createEcosystemServer(options?: {
       piWss.close();
       await showcase.close();
       server.closeAllConnections?.();
-      await new Promise<void>((resolve) => server.close(() => resolve()));
-      db.close();
+      if (server.listening) {
+        await new Promise<void>((resolve) => server.close(() => resolve()));
+      }
+      await db.close();
     },
   };
 }

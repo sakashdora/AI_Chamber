@@ -16,7 +16,12 @@ function getSessionSecret(): string {
     return process.env.SESSION_SECRET;
   }
   if (!cachedSecret) {
-    cachedSecret = crypto.randomBytes(32).toString('hex');
+    if (process.env.VERCEL === '1' || process.env.DATABASE_URL) {
+      const seed = process.env.DATABASE_URL || process.env.VERCEL_URL || 'uh-vercel-showcase-session';
+      cachedSecret = crypto.createHash('sha256').update(`uh-session:${seed}`).digest('hex');
+    } else {
+      cachedSecret = crypto.randomBytes(32).toString('hex');
+    }
   }
   return cachedSecret;
 }
