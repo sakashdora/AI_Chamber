@@ -1,0 +1,58 @@
+{
+  "capturedAt": "2026-12-06T12:31:40.016Z",
+  "consoleLogs": [
+    {
+      "ts": "2026-12-06T12:29:46.053Z",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "ts": "2026-12-06T12:29:46.113Z",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "ts": "2026-12-06T12:29:46.683Z",
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+      "ts": "2026-12-06T12:30:37.657Z",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "ts": "2026-12-06T12:30:37.686Z",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "ts": "2026-12-06T12:30:38.035Z",
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+      "ts": "2026-12-06T12:31:06.983Z",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "ts": "2026-12-06T12:31:06.998Z",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "ts": "2026-12-06T12:31:07.065Z",
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+  ],
+  "runtimeErrors": [],
+  "networkFailures": [
+    {
+      "ts": "2026-12-06T12:30:08.844Z",
+      "url": "http://localhost:3001/favicon.ico",
+      "status": 404
+    }
+  ]
+}

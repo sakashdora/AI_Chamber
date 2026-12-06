@@ -1,0 +1,1332 @@
+{
+  "capturedAt": "2026-12-06T12:48:03.040Z",
+  "explanation68to89_5": "In stepEnvironment() (src/simulation/engine.ts:272-288), dropping RH to 68% triggers ultrasonicHumidifierOn (+0.72%/s) AND mistingOn (+0.90%/s while RH < 85%), raising RH at ~1.4-1.6%/s. Over ~14 seconds of navigation + WebGL load before screenshot capture, simulated RH climbs from 68.0% to ~89.5%.",
+  "wsProgression": [
+    {
+      "ts": "2026-12-06T12:45:52.023Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:52.907Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:53.850Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:54.864Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:55.902Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:56.899Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:57.853Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 68,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:57.915Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 69.4,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:58.926Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 70.8,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:45:59.930Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 72.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:46:00.639Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 72.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561110994-3cb37"
+    },
+    {
+      "ts": "2026-12-06T12:46:00.697Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 72.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:00.963Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 73.6,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:01.978Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 75,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:02.984Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 76.4,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:03.989Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 77.7,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:05.008Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 79,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:06.011Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 80.3,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:07.023Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 81.6,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:08.047Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 82.9,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:09.036Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 84.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:10.047Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 85.5,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": true,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:11.065Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 85.8,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:12.071Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 86.1,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:13.107Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 86.4,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:14.105Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 86.7,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:15.110Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 87,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:16.110Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 87.3,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:17.129Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 87.6,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:18.197Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 87.9,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:19.203Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:20.219Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:21.221Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:22.231Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:23.255Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:24.246Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:25.258Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:26.295Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:27.298Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:28.312Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:29.313Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:30.310Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:30.614Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:31.334Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:32.369Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:33.358Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:34.360Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:36.044Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:37.004Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:38.011Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:39.040Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:40.181Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:41.495Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:42.639Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:43.456Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:45.501Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:46.285Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:46.827Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:47.832Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:49.003Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:50.018Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:51.018Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:52.045Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:53.040Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:54.113Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:55.124Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:56.370Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:57.391Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:58.462Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561160659-e9129"
+    },
+    {
+      "ts": "2026-12-06T12:46:58.672Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:46:59.414Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:00.466Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:01.525Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:02.481Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:03.603Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:04.750Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 87.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:05.766Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:06.784Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:07.828Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:08.811Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:09.824Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:11.060Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:12.084Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:13.095Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:14.175Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:15.109Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:16.176Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:17.138Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:18.141Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:19.150Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:20.184Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:21.198Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:22.194Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:23.211Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:24.197Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:25.212Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:26.233Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:27.230Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:28.373Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:29.378Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:30.388Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:31.405Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:32.422Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:33.421Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:34.493Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:35.584Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:36.579Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:37.615Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:38.772Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:39.781Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:40.795Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:41.837Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 91.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:42.828Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:43.832Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 90.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:44.844Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:45.857Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:46.869Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:47.885Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:48.993Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:50.007Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 87.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 0,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:51.031Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.2,
+      "ultrasonicHumidifierOn": true,
+      "mistingOn": false,
+      "mistMlHr": 360,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:52.063Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:53.058Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.4,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:54.082Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.5,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:55.127Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.6,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:56.088Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.7,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:57.113Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.8,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:58.107Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 88.9,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:59.119Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561218664-7f39f"
+    },
+    {
+      "ts": "2026-12-06T12:47:59.806Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561279790-45f38"
+    },
+    {
+      "ts": "2026-12-06T12:48:00.124Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.1,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561279790-45f38"
+    },
+    {
+      "ts": "2026-12-06T12:48:01.145Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.2,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561279790-45f38"
+    },
+    {
+      "ts": "2026-12-06T12:48:02.158Z",
+      "dataSourceTag": "SIMULATED",
+      "humidityPct": 89.3,
+      "ultrasonicHumidifierOn": false,
+      "mistingOn": false,
+      "mistMlHr": 180,
+      "latestAiId": "ai-1796561279790-45f38"
+    }
+  ],
+  "latestAiDecision": {
+    "id": "ai-1796561279790-45f38",
+    "timestamp": "2026-12-06T12:47:59.791Z",
+    "source": "SIMULATED",
+    "provider": "local_deterministic",
+    "model": "gaussian-physics-rules-v1",
+    "batchId": "UHB-2026-01",
+    "stageNumber": 5,
+    "stageName": "Stage 5: Cohesive Mycelium Leather Mat Growth",
+    "inputReadings": {
+      "temperature": 27.3,
+      "humidity": 89,
+      "co2": 548,
+      "pressureDiffPa": 8.4,
+      "hepaFilterDpPa": 39,
+      "substrateMoisture": 63.6,
+      "substratePh": 6.1,
+      "waterTankLevelPct": 83.20899999999989,
+      "feedingPanLevelPct": 78,
+      "doorOpen": false
+    },
+    "targetRanges": {
+      "tempTarget": 27.5,
+      "tempMin": 23,
+      "tempMax": 29.5,
+      "humidityTarget": 90,
+      "humidityMin": 84,
+      "humidityMax": 95,
+      "co2Target": 1150,
+      "co2Max": 1450,
+      "pressureDiffMinPa": 12
+    },
+    "riskLevel": "LOW",
+    "recommendation": "Maintain current Mat Growth environment for UHB-2026-01.",
+    "explanation": "All primary sensors (Temp 27.3°C, RH 89.0%, CO₂ 548 ppm, ΔP +8.4 Pa) are within target bounds for Stage 5: Cohesive Mycelium Leather Mat Growth. (Trigger: periodic_monitor)",
+    "confidence": 0.96,
+    "evidence": [
+      "Source: SIMULATED (SIMULATED)",
+      "Stage 5: Mat Growth · Target 27.5°C, 90% RH, <= 1450 ppm CO₂",
+      "Observed: 27.3°C, 89.0% RH, 548 ppm CO₂, +8.4 Pa",
+      "Anomaly score: 1.12 (top driver: Pressure drop)"
+    ],
+    "actionRequested": null,
+    "safetyStatus": "ADVISORY_ONLY",
+    "safetyReason": "No actuator change required; monitoring continues.",
+    "hardwareAck": "NOT_APPLICABLE",
+    "hardwareAckMessage": "Advisory analysis only.",
+    "observedResult": "Readings at 27.3°C, 89.0% RH, 548 ppm CO₂."
+  },
+  "latestCommand": {
+    "id": "cmd-1796561190579-224ac",
+    "timestamp": "2026-12-06T12:46:30.579Z",
+    "actor": "Cultivation Operator",
+    "role": "operator",
+    "sourceMode": "simulation",
+    "actuator": "hepaBlowerOn, exhaustFanOn",
+    "requestedPatch": {
+      "exhaustFanOn": true,
+      "hepaBlowerOn": true
+    },
+    "reason": "3D Chamber / HMI control update: hepaBlowerOn, exhaustFanOn",
+    "safetyApproved": true,
+    "safetyNote": "All deterministic safety checks and operating limits passed.",
+    "status": "ACKED",
+    "ackTimestamp": "2026-12-06T12:46:30.582Z",
+    "ackDetail": "Simulated PLC/Pi acknowledged command cmd-1796561190579-224ac (exhaustFanOn, hepaBlowerOn)."
+  },
+  "latestAuditLogs": [
+    {
+      "id": "aud-1796561190612-c1fb7b",
+      "timestamp": "2026-12-06T12:46:30.612Z",
+      "actor": "Cultivation Operator",
+      "role": "operator",
+      "action": "CONTROL_COMMAND",
+      "target": "hepaBlowerOn, exhaustFanOn",
+      "detail": "3D Chamber / HMI control update: hepaBlowerOn, exhaustFanOn → ACKED",
+      "outcome": "SUCCESS"
+    },
+    {
+      "id": "aud-1796561160635-9ff05b",
+      "timestamp": "2026-12-06T12:46:00.635Z",
+      "actor": "AI (groq)",
+      "role": "ai_engine",
+      "action": "CONTROL_COMMAND",
+      "target": "ultrasonicHumidifierOn",
+      "detail": "Humidity is below the required range for Stage 5 mycelium leather mat growth; activating the ultrasonic humidifier will raise humidity toward the target of 90 %. → ACKED",
+      "outcome": "SUCCESS"
+    },
+    {
+      "id": "aud-1796561157843-927ca1",
+      "timestamp": "2026-12-06T12:45:57.843Z",
+      "actor": "Lead Automation Engineer",
+      "role": "administrator",
+      "action": "RUN_SCENARIO",
+      "target": "humidity_low",
+      "detail": "Simulate humidity drop (68% RH)",
+      "outcome": "SUCCESS"
+    },
+    {
+      "id": "aud-1796561150914-885efc",
+      "timestamp": "2026-12-06T12:45:50.914Z",
+      "actor": "Lead Automation Engineer",
+      "role": "administrator",
+      "action": "RUN_SCENARIO",
+      "target": "nominal",
+      "detail": "Restore nominal conditions",
+      "outcome": "SUCCESS"
+    },
+    {
+      "id": "aud-1796561140232-8241ef",
+      "timestamp": "2026-12-06T12:45:40.232Z",
+      "actor": "Lead Automation Engineer",
+      "role": "administrator",
+      "action": "RUN_SCENARIO",
+      "target": "nominal",
+      "detail": "Restore nominal conditions",
+      "outcome": "SUCCESS"
+    },
+    {
+      "id": "aud-1796561140198-15ba2b",
+      "timestamp": "2026-12-06T12:45:40.198Z",
+      "actor": "Lead Automation Engineer",
+      "role": "administrator",
+      "action": "SET_MODE",
+      "target": "operatingMode",
+      "detail": "simulation",
+      "outcome": "SUCCESS"
+    }
+  ]
+}

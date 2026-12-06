@@ -1,0 +1,271 @@
+{
+  "executedAt": "2026-12-06T12:32:43.801Z",
+  "steps": [
+    {
+      "step": "auth",
+      "role": "administrator",
+      "username": "admin",
+      "tokenRedacted": true
+    },
+    {
+      "step": "baseline_nominal",
+      "dataSourceTag": "SIMULATED",
+      "humidity": 90.3,
+      "waterTankLevelPct": 83.9944,
+      "ultrasonicHumidifierOn": false
+    },
+    {
+      "step": "trigger_humidity_low",
+      "apiResult": {
+        "ok": true,
+        "scenario": "humidity_low"
+      },
+      "immediateReadings": {
+        "humidity": 70.8,
+        "waterTankLevelPct": 83.9496,
+        "ultrasonicHumidifierOn": true,
+        "ultrasonicMistOutputMlHr": 360
+      },
+      "after3sRecoveryReadings": {
+        "humidity": 75,
+        "ultrasonicHumidifierOn": true,
+        "ultrasonicMistOutputMlHr": 360
+      },
+      "aiDecisionLog": {
+        "id": "ai-1796560365543-c432e",
+        "timestamp": "2026-12-06T12:32:45.543Z",
+        "source": "SIMULATED",
+        "provider": "local_deterministic",
+        "model": "gaussian-physics-rules-v1",
+        "batchId": "UHB-2026-01",
+        "stageNumber": 5,
+        "stageName": "Stage 5: Cohesive Mycelium Leather Mat Growth",
+        "inputReadings": {
+          "temperature": 27.5,
+          "humidity": 68,
+          "co2": 1116,
+          "pressureDiffPa": 9.5,
+          "hepaFilterDpPa": 40,
+          "substrateMoisture": 64.5,
+          "substratePh": 6.1,
+          "waterTankLevelPct": 83.9888,
+          "feedingPanLevelPct": 78,
+          "doorOpen": false
+        },
+        "targetRanges": {
+          "tempTarget": 27.5,
+          "tempMin": 23,
+          "tempMax": 29.5,
+          "humidityTarget": 90,
+          "humidityMin": 84,
+          "humidityMax": 95,
+          "co2Target": 1150,
+          "co2Max": 1450,
+          "pressureDiffMinPa": 12
+        },
+        "riskLevel": "MODERATE",
+        "recommendation": "Activate ultrasonic humidifier to raise RH from 68.0% toward 90%.",
+        "explanation": "Relative humidity (68.0%) is below the Mat Growth target (90%, min 84%). Requesting ultrasonic humidifier activation through safety layer. (Trigger: Scenario: Simulate humidity drop (68% RH))",
+        "confidence": 0.94,
+        "evidence": [
+          "Source: SIMULATED (SIMULATED)",
+          "Stage 5: Mat Growth · Target 27.5°C, 90% RH, <= 1450 ppm CO₂",
+          "Observed: 27.5°C, 68.0% RH, 1116 ppm CO₂, +9.5 Pa",
+          "Anomaly score: 13.70 (top driver: Relative humidity)"
+        ],
+        "actionRequested": {
+          "actuator": "ultrasonicHumidifierOn",
+          "targetValue": true,
+          "reason": "RH 68.0% below stage target 90%"
+        },
+        "safetyStatus": "APPROVED",
+        "safetyReason": "All deterministic safety checks and operating limits passed.",
+        "hardwareAck": "SIMULATED_ACK",
+        "hardwareAckMessage": "Simulated PLC/Pi acknowledged command cmd-1796560365522-3100b (ultrasonicHumidifierOn).",
+        "observedResult": "Control state updated (ultrasonicHumidifierOn=true); active feedback tracking in progress."
+      },
+      "commandHistoryLatest": {
+        "id": "cmd-1796560365522-3100b",
+        "timestamp": "2026-12-06T12:32:45.522Z",
+        "actor": "AI (local_deterministic)",
+        "role": "ai_engine",
+        "sourceMode": "simulation",
+        "actuator": "ultrasonicHumidifierOn",
+        "requestedPatch": {
+          "ultrasonicHumidifierOn": true
+        },
+        "reason": "RH 68.0% below stage target 90%",
+        "safetyApproved": true,
+        "safetyNote": "All deterministic safety checks and operating limits passed.",
+        "status": "ACKED",
+        "ackTimestamp": "2026-12-06T12:32:45.526Z",
+        "ackDetail": "Simulated PLC/Pi acknowledged command cmd-1796560365522-3100b (ultrasonicHumidifierOn)."
+      },
+      "auditLogsLatest3": [
+        {
+          "id": "aud-1796560365534-c550c6",
+          "timestamp": "2026-12-06T12:32:45.534Z",
+          "actor": "AI (local_deterministic)",
+          "role": "ai_engine",
+          "action": "CONTROL_COMMAND",
+          "target": "ultrasonicHumidifierOn",
+          "detail": "RH 68.0% below stage target 90% → ACKED",
+          "outcome": "SUCCESS"
+        },
+        {
+          "id": "aud-1796560365432-b2300a",
+          "timestamp": "2026-12-06T12:32:45.432Z",
+          "actor": "Lead Automation Engineer",
+          "role": "administrator",
+          "action": "RUN_SCENARIO",
+          "target": "humidity_low",
+          "detail": "Simulate humidity drop (68% RH)",
+          "outcome": "SUCCESS"
+        },
+        {
+          "id": "aud-1796560363935-5af916",
+          "timestamp": "2026-12-06T12:32:43.935Z",
+          "actor": "Lead Automation Engineer",
+          "role": "administrator",
+          "action": "RUN_SCENARIO",
+          "target": "nominal",
+          "detail": "Restore nominal conditions",
+          "outcome": "SUCCESS"
+        }
+      ],
+      "agentJournalLatest4": [
+        {
+          "kind": "alert",
+          "title": "Persistent environmental model deviation",
+          "detail": "Compare the sensor trend, current stage and any active equipment alarms.",
+          "timestamp": "2026-12-06T12:32:48.209Z",
+          "id": "alert-2026-12-06T12:32:48.209Z-0"
+        },
+        {
+          "kind": "alert",
+          "title": "Low Relative Humidity for Sheet Cultivation",
+          "detail": "Enable humidification loop and check humidifier water-level sensor.",
+          "timestamp": "2026-12-06T12:32:46.198Z",
+          "id": "alert-2026-12-06T12:32:46.198Z-0"
+        },
+        {
+          "kind": "report",
+          "title": "Minute summary recorded",
+          "detail": "20 readings · 27.5 °C avg · 89.0% RH avg · 845 ppm CO₂ avg",
+          "timestamp": "2026-12-06T12:32:46.198Z",
+          "id": "report-2026-12-06T12:32:46.198Z-1"
+        },
+        {
+          "kind": "control",
+          "title": "Command ACK: ultrasonicHumidifierOn",
+          "detail": "AI (local_deterministic) · RH 68.0% below stage target 90%",
+          "timestamp": "2026-12-06T12:32:45.522Z",
+          "id": "control-2026-12-06T12:32:45.522Z-0"
+        }
+      ],
+      "aiProvidersStatus": [
+        {
+          "id": "groq",
+          "label": "Groq Cloud LLM (Fast Inference)",
+          "configured": true,
+          "model": "openai/gpt-oss-120b",
+          "endpointConfigured": true,
+          "lastLatencyMs": null,
+          "lastError": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kvw2erkce86bvgkytj7ag8xm` service tier `on_demand` on tokens per day (TPD): Limit 200"
+        },
+        {
+          "id": "xai_grok",
+          "label": "xAI Grok API",
+          "configured": false,
+          "model": "grok-3-mini",
+          "endpointConfigured": true,
+          "lastLatencyMs": null,
+          "lastError": null
+        },
+        {
+          "id": "nvidia_nim",
+          "label": "NVIDIA NIM API",
+          "configured": false,
+          "model": "meta/llama-3.1-70b-instruct",
+          "endpointConfigured": true,
+          "lastLatencyMs": null,
+          "lastError": null
+        },
+        {
+          "id": "custom",
+          "label": "Custom / Fine-Tuned Model",
+          "configured": false,
+          "model": "custom-mycelium-v1",
+          "endpointConfigured": false,
+          "lastLatencyMs": null,
+          "lastError": null
+        },
+        {
+          "id": "local_deterministic",
+          "label": "Local Deterministic + Anomaly Engine",
+          "configured": true,
+          "model": "gaussian-physics-rules-v1",
+          "endpointConfigured": true,
+          "lastLatencyMs": 2,
+          "lastError": null
+        }
+      ],
+      "wsFramesObserved": [
+        {
+          "ts": "2026-12-06T12:32:45.549Z",
+          "humidity": 68,
+          "ultrasonicHumidifierOn": true,
+          "mistMlHr": 180,
+          "latestAiId": "ai-1796560365543-c432e"
+        },
+        {
+          "ts": "2026-12-06T12:32:46.203Z",
+          "humidity": 69.4,
+          "ultrasonicHumidifierOn": true,
+          "mistMlHr": 360,
+          "latestAiId": "ai-1796560365543-c432e"
+        },
+        {
+          "ts": "2026-12-06T12:32:47.207Z",
+          "humidity": 70.8,
+          "ultrasonicHumidifierOn": true,
+          "mistMlHr": 360,
+          "latestAiId": "ai-1796560365543-c432e"
+        },
+        {
+          "ts": "2026-12-06T12:32:48.209Z",
+          "humidity": 72.2,
+          "ultrasonicHumidifierOn": true,
+          "mistMlHr": 360,
+          "latestAiId": "ai-1796560365543-c432e"
+        },
+        {
+          "ts": "2026-12-06T12:32:49.226Z",
+          "humidity": 73.6,
+          "ultrasonicHumidifierOn": true,
+          "mistMlHr": 360,
+          "latestAiId": "ai-1796560365543-c432e"
+        },
+        {
+          "ts": "2026-12-06T12:32:50.230Z",
+          "humidity": 75,
+          "ultrasonicHumidifierOn": true,
+          "mistMlHr": 360,
+          "latestAiId": "ai-1796560365543-c432e"
+        }
+      ]
+    }
+  ],
+  "aiAssistantCheck": {
+    "answer": "[SIMULATED] Chamber 01 is in Mat Growth (UHB-2026-01, 78%): 27.5°C, 90.4% RH, 1116 ppm CO₂, +9.5 Pa pressure, water tank 84%, door CLOSED. 2 open alert(s).",
+    "evidence": [
+      "Source: SIMULATED (SIMULATED)",
+      "Stage 5: Mat Growth · Target 27.5°C, 90% RH, <= 1450 ppm CO₂",
+      "Observed: 27.5°C, 90.4% RH, 1116 ppm CO₂, +9.5 Pa",
+      "Anomaly score: 0.13 (top driver: Relative humidity)"
+    ],
+    "providerUsed": "local_deterministic",
+    "modelUsed": "grounded-rule-responder-v1",
+    "latencyMs": 1
+  }
+}

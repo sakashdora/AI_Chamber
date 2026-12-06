@@ -1,0 +1,283 @@
+{
+  "capturedAt": "2026-12-06T12:45:39.732Z",
+  "dataSourceTag": "OFFLINE_LAST_KNOWN",
+  "hardwareStatus": {
+    "mode": "real_device",
+    "adapterName": "Raspberry Pi Edge Bridge (MQTT / WebSocket / REST)",
+    "controllerId": "raspi-chamber-01",
+    "controllerType": "Raspberry Pi 4/5",
+    "protocol": "Gateway REST / WebSocket",
+    "connectionStatus": "OFFLINE",
+    "lastHeartbeatAt": null,
+    "lastValidPacketAt": null,
+    "offlineReason": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry).",
+    "reconnectAttempts": 0,
+    "piFirmwareVersion": null,
+    "sensors": [
+      {
+        "id": "sens-temp-rh",
+        "name": "Chamber Temp / RH Array",
+        "model": "SHT35 / SHT45 (Project Spec)",
+        "interfaceBus": "Raspberry Pi Edge Bus (Unmapped) · I2C",
+        "metrics": [
+          "Temperature (°C)",
+          "Relative Humidity (%)"
+        ],
+        "calibrationOffset": "±0.1 °C / ±1.5 % RH (Ref)",
+        "lastCalibrated": "2026-11-15",
+        "health": "OFFLINE",
+        "lastReadingAt": null,
+        "errorMessage": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+      },
+      {
+        "id": "sens-co2",
+        "name": "NDIR CO₂ Sensor",
+        "model": "Sensirion SCD30 / SCD41",
+        "interfaceBus": "Raspberry Pi Edge Bus (Unmapped) · I2C",
+        "metrics": [
+          "CO₂ (ppm)"
+        ],
+        "calibrationOffset": "ASC Enabled (400 ppm baseline)",
+        "lastCalibrated": "2026-11-15",
+        "health": "OFFLINE",
+        "lastReadingAt": null,
+        "errorMessage": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+      },
+      {
+        "id": "sens-dp",
+        "name": "Chamber & HEPA Differential Pressure",
+        "model": "Sensirion SDP810 / Magnehelic",
+        "interfaceBus": "Raspberry Pi Edge Bus (Unmapped) · I2C / Analog",
+        "metrics": [
+          "Chamber ΔP (Pa)",
+          "HEPA ΔP (Pa)"
+        ],
+        "calibrationOffset": "0.0 Pa zero-trimmed",
+        "lastCalibrated": "2026-11-15",
+        "health": "OFFLINE",
+        "lastReadingAt": null,
+        "errorMessage": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+      },
+      {
+        "id": "sens-door",
+        "name": "Airlock Door Magnetic Reed Switch",
+        "model": "Digital Reed Interlock",
+        "interfaceBus": "Raspberry Pi Edge Bus (Unmapped) · GPIO",
+        "metrics": [
+          "Door Open/Closed"
+        ],
+        "calibrationOffset": "N/A (Binary Contact)",
+        "lastCalibrated": "2026-11-15",
+        "health": "OFFLINE",
+        "lastReadingAt": null,
+        "errorMessage": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+      },
+      {
+        "id": "sens-tank",
+        "name": "Humidifier Reservoir Level Sensor",
+        "model": "Ultrasonic / Float Tank Sensor",
+        "interfaceBus": "Raspberry Pi Edge Bus (Unmapped) · Analog/UART",
+        "metrics": [
+          "Water Level (%)"
+        ],
+        "calibrationOffset": "0–100% calibrated span",
+        "lastCalibrated": "2026-11-15",
+        "health": "OFFLINE",
+        "lastReadingAt": null,
+        "errorMessage": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+      },
+      {
+        "id": "sens-substrate",
+        "name": "Substrate Moisture, NPK & pH Probe",
+        "model": "Soil/Substrate NPK + pH Probe",
+        "interfaceBus": "Raspberry Pi Edge Bus (Unmapped) · RS-485/Modbus",
+        "metrics": [
+          "Moisture (%)",
+          "N-P-K (mg/kg)",
+          "pH"
+        ],
+        "calibrationOffset": "pH 4.01 / 7.00 2-point buffer",
+        "lastCalibrated": "2026-11-14",
+        "health": "OFFLINE",
+        "lastReadingAt": null,
+        "errorMessage": "Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+      }
+    ],
+    "actuators": [
+      {
+        "id": "act-humidifier",
+        "name": "Ultrasonic Piezo Humidifier (1.7 MHz)",
+        "controlKey": "ultrasonicHumidifierOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-01",
+        "interlocks": [
+          "Water Tank > 2%",
+          "E-Stop Clear"
+        ],
+        "currentState": "OFF",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-heating",
+        "name": "Finned PTC Heating Element",
+        "controlKey": "heatingOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-02",
+        "interlocks": [
+          "Cooling Mutual Exclusion",
+          "Temp <= 35°C",
+          "Door Closed (Auto)"
+        ],
+        "currentState": "OFF",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-cooling",
+        "name": "Refrigeration Cooling Loop",
+        "controlKey": "coolingOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-03",
+        "interlocks": [
+          "Heating Mutual Exclusion",
+          "Temp >= 10°C",
+          "Door Closed (Auto)"
+        ],
+        "currentState": "OFF",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-exhaust",
+        "name": "Upper Filtered Exhaust Fan",
+        "controlKey": "exhaustFanOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-04",
+        "interlocks": [
+          "E-Stop Clear"
+        ],
+        "currentState": "ON (MAINTAINING)",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-hepa-blower",
+        "name": "H13/H14 HEPA Supply Fan & Damper",
+        "controlKey": "hepaBlowerOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · PWM-01",
+        "interlocks": [
+          "HEPA ΔP Monitor",
+          "E-Stop Clear"
+        ],
+        "currentState": "ON (54% inlet)",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-circ",
+        "name": "Plenum Circulation Fans",
+        "controlKey": "circulationFansOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · PWM-02",
+        "interlocks": [
+          "E-Stop Clear"
+        ],
+        "currentState": "ON (40%)",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-sprinkler",
+        "name": "Overhead Brass Micro-Sprinklers",
+        "controlKey": "sprinklerOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-05",
+        "interlocks": [
+          "Door Closed",
+          "Water Tank > 2%",
+          "E-Stop Clear"
+        ],
+        "currentState": "OFF",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-feeding",
+        "name": "Nutrient Feeding Pan Solenoid / Pump",
+        "controlKey": "feedingPumpOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-06",
+        "interlocks": [
+          "Human Approval Required",
+          "Feeding Pan > 2%",
+          "Door Closed"
+        ],
+        "currentState": "DISPENSING (72%)",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-uv-air",
+        "name": "Shielded 254 nm UV-C Inlet Sterilizer",
+        "controlKey": "uvAirSterilizerOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-07",
+        "interlocks": [
+          "E-Stop Clear"
+        ],
+        "currentState": "ON (STERILIZING)",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      },
+      {
+        "id": "act-uv-cavity",
+        "name": "Cavity UV-C Sanitization Lamp (254 nm)",
+        "controlKey": "uvCavitySanitizeOn",
+        "interfaceChannel": "Pi Relay (Configure Pin) · CH-08",
+        "interlocks": [
+          "Door Closed Mandatory",
+          "Human Between-Batch Only"
+        ],
+        "currentState": "OFF",
+        "health": "OFFLINE",
+        "lastCommandAt": null,
+        "lastAckAt": null
+      }
+    ]
+  },
+  "commandAttemptWhileOffline": {
+    "status": 409,
+    "json": {
+      "ok": false,
+      "command": {
+        "id": "cmd-1796561139679-2ed48",
+        "timestamp": "2026-12-06T12:45:39.679Z",
+        "actor": "Lead Automation Engineer",
+        "role": "administrator",
+        "sourceMode": "real_device",
+        "actuator": "heatingOn",
+        "requestedPatch": {
+          "heatingOn": true
+        },
+        "reason": "Verify offline block",
+        "safetyApproved": false,
+        "safetyNote": "Blocked: Real hardware controller is OFFLINE. Commands cannot execute while offline or stale.",
+        "status": "REJECTED",
+        "ackTimestamp": "2026-12-06T12:45:39.679Z",
+        "ackDetail": "Blocked: Real hardware controller is OFFLINE. Commands cannot execute while offline or stale."
+      }
+    }
+  },
+  "aiAssistantResponseWhileOffline": {
+    "answer": "The chamber hardware controller (raspi-chamber-01) is currently OFFLINE. Last known telemetry was recorded at none received yet. I cannot report live interior readings until verified Raspberry Pi telemetry resumes.",
+    "evidence": [
+      "Hardware status: OFFLINE",
+      "Reason: Awaiting verified Raspberry Pi telemetry heartbeat (configure MQTT_BROKER_URL or POST /api/hardware/telemetry)."
+    ],
+    "providerUsed": "local_deterministic",
+    "modelUsed": "grounded-offline-guard",
+    "latencyMs": 1
+  }
+}

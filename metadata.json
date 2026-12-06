@@ -1,0 +1,5 @@
+{
+  "name": "Urban Hyphae | Chamber Operations",
+  "description": "Cultivation chamber dashboard with a digital twin, local model inference, simulated recipe automation and read-only REST telemetry.",
+  "requestFramePermissions": []
+}
