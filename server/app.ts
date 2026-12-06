@@ -51,7 +51,9 @@ export async function createEcosystemServer(options?: {
       ? { dbFilePath: options.dbPath }
       : configuredDatabaseUrl
         ? { databaseUrl: configuredDatabaseUrl }
-        : { dbFilePath: path.resolve(process.cwd(), 'data', 'chamber_ecosystem.db') };
+        : isServerless
+          ? { dbFilePath: ':memory:' }
+          : { dbFilePath: path.resolve(process.cwd(), 'data', 'chamber_ecosystem.db') };
   const distDir = options?.distDir ?? path.resolve(process.cwd(), 'dist');
 
   const db = new EcosystemDatabase(dbTarget);

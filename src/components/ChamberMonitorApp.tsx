@@ -400,6 +400,7 @@ export function ChamberMonitorApp() {
               <input
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
                 required
                 className="w-full border border-[#2b3b4a] bg-[#0a1016] px-2.5 py-1.5 text-white"
               />
@@ -410,6 +411,7 @@ export function ChamberMonitorApp() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 required
                 className="w-full border border-[#2b3b4a] bg-[#0a1016] px-2.5 py-1.5 text-white"
               />

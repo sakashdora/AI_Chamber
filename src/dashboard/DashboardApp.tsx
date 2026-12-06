@@ -900,7 +900,12 @@ export function DashboardApp() {
             {loginErr && <p className="dash-err">{loginErr}</p>}
             <label className="dash-field">
               <span>Username</span>
-              <input value={username} onChange={(e) => setUsername(e.target.value)} required />
+              <input
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
+                required
+              />
             </label>
             <label className="dash-field">
               <span>Password</span>
@@ -908,6 +913,7 @@ export function DashboardApp() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 required
               />
             </label>

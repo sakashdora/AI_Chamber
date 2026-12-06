@@ -1,6 +1,7 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 import { Pool } from 'pg';
 import type {
   AiDecisionLogEntry,
@@ -311,8 +312,8 @@ function createEmptyPgCache(): PgMemoryCache {
 }
 
 export class EcosystemDatabase {
-  readonly backend: 'sqlite' | 'postgres';
-  private sqlite: DatabaseSync | null = null;
+  readonly backend: 'sqlite' | 'postgres' | 'memory';
+  private sqlite: DatabaseSyncType | null = null;
   private pgPool: PgPoolLike | null = null;
   private pgCache: PgMemoryCache | null = null;
   private initialized = false;
@@ -351,13 +352,20 @@ export class EcosystemDatabase {
     }
 
     const dbFilePath = opts.dbFilePath ?? ':memory:';
-    this.backend = 'sqlite';
-    if (dbFilePath !== ':memory:') {
-      const dir = path.dirname(dbFilePath);
-      if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
-      }
+    if (dbFilePath === ':memory:') {
+      this.backend = 'memory';
+      this.pgCache = createEmptyPgCache();
+      this.initialized = true;
+      return;
     }
+
+    this.backend = 'sqlite';
+    const dir = path.dirname(dbFilePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const require = createRequire(import.meta.url);
+    const { DatabaseSync } = require('node:sqlite') as typeof import('node:sqlite');
     this.sqlite = new DatabaseSync(dbFilePath);
     this.sqlite.exec('PRAGMA busy_timeout = 5000;');
     this.sqlite.exec('PRAGMA journal_mode = WAL;');
@@ -368,7 +376,7 @@ export class EcosystemDatabase {
 
   async init(): Promise<void> {
     if (this.initialized) return;
-    if (this.backend === 'sqlite' || !this.pgPool || !this.pgCache) {
+    if (this.backend !== 'postgres' || !this.pgPool || !this.pgCache) {
       this.initialized = true;
       return;
     }
@@ -384,7 +392,7 @@ export class EcosystemDatabase {
     }
   }
 
-  getStatus(): { backend: 'sqlite' | 'postgres'; connected: boolean; lastError: string | null } {
+  getStatus(): { backend: 'sqlite' | 'postgres' | 'memory'; connected: boolean; lastError: string | null } {
     return {
       backend: this.backend,
       connected: this.initialized && !this.closed && this.lastError === null,

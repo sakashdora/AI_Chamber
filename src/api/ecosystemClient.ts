@@ -165,7 +165,20 @@ export function useEcosystemClient() {
       };
     }
 
-    connectWs();
+    async function initRealtimeOrPolling() {
+      const healthRes = await fetch('/api/health', { cache: 'no-store' }).catch(() => null);
+      const healthJson = healthRes?.ok
+        ? ((await healthRes.json().catch(() => null)) as { serverless?: boolean } | null)
+        : null;
+      if (stopped) return;
+      if (healthJson?.serverless) {
+        startPollingFallback();
+        return;
+      }
+      connectWs();
+    }
+
+    void initRealtimeOrPolling();
 
     return () => {
       stopped = true;
